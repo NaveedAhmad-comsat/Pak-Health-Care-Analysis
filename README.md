@@ -1,108 +1,235 @@
-# PakHealth Atlas — Pakistan Healthcare Access & Disease Burden Analysis
+# PakHealth Atlas: Healthcare Access & Disease Burden Analysis (2015–2024)
 
-> District-level analysis of healthcare infrastructure, disease burden, and
-> maternal/infant mortality across Pakistan (2015–2024). Built as a
-> portfolio data-analytics project by **NovaMind Technologies**.
+## Project Overview
 
-![status](https://img.shields.io/badge/status-complete-2fa96b)
-![python](https://img.shields.io/badge/python-3.11-1c7a52)
-![license](https://img.shields.io/badge/data-synthetic-c99a3c)
+PakHealth Atlas is a data analytics project focused on exploring healthcare infrastructure, disease burden, and public health outcomes across Pakistan from 2015 to 2024.
 
-## Project Description
+The project analyzes district-level health indicators to identify regional inequalities, examine relationships between healthcare investment and health outcomes, and understand disease and mortality trends over time.
 
-PakHealth Atlas analyzes a synthetic but epidemiologically-grounded panel of
-40 Pakistani districts across 7 provinces/territories, 2015–2024
-(4,695 district-months, 22 raw columns), covering:
+Using Python, statistical analysis, and data visualization, the project transforms healthcare data into meaningful insights that can support better understanding of public health challenges and resource allocation.
 
-- **Healthcare infrastructure:** doctors/nurses/hospital beds per 10,000,
-  public health spending per capita
-- **Disease burden:** dengue, tuberculosis, and hepatitis case counts
-  (dengue is seasonally modeled with a monsoon peak)
-- **Vital statistics:** live births, maternal deaths, infant deaths
-- **Socioeconomic context:** literacy rate, poverty rate, water/sanitation
-  access, vaccination coverage
+**Important:** The dataset used in this project is synthetic and was generated for portfolio and analytical demonstration purposes. It does not represent official Pakistani healthcare statistics and should not be used for real-world policy decisions.
 
-The project follows a full professional data-analyst workflow: data
-understanding → cleaning → feature engineering → exploratory data analysis
-(11 chart families) → statistical testing → 52 answered business questions →
-KPI dashboard → executive report.
+## Project Objectives
 
-**Note:** the dataset is synthetic, generated to be internally consistent
-and realistic (urban districts have better infrastructure and outcomes,
-dengue peaks Aug–Nov, mortality improves over the decade, etc.) but it is
-**not real Pakistani health data** and should not be used for actual policy
-analysis.
+- Analyze healthcare infrastructure across districts and provinces.
+- Examine dengue, tuberculosis (TB), hepatitis, and diabetes indicators.
+- Investigate infant and maternal mortality patterns.
+- Compare healthcare outcomes between urban and rural areas.
+- Explore relationships between healthcare spending, vaccination coverage, and mortality.
+- Identify geographical differences in disease burden.
+- Analyze disease seasonality and long-term trends.
+- Develop data-driven insights through statistical analysis.
 
-## Folder Structure
+## Technology Stack
 
+| Category | Tools |
+|---|---|
+| Programming Language | Python |
+| Data Analysis | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn |
+| Statistical Analysis | SciPy |
+| Interactive Visualization | Plotly |
+| Development Environment | Jupyter Notebook |
+| Version Control | Git and GitHub |
+
+## Project Workflow
+
+### 1. Data Understanding
+
+- Inspected dataset structure, dimensions, and data types.
+- Examined descriptive statistics.
+- Identified numerical and categorical variables.
+- Reviewed missing-value patterns.
+
+### 2. Data Cleaning
+
+- Removed duplicate records.
+- Standardized district names.
+- Identified and handled missing values.
+- Corrected invalid literacy-rate values.
+- Investigated and corrected extreme diabetes-prevalence values.
+- Optimized data types for analysis.
+
+### 3. Feature Engineering
+
+Created additional indicators to make comparisons between districts more meaningful.
+
+Key engineered features include:
+
+- Infant Mortality Rate per 1,000 live births.
+- Maternal Mortality Ratio per 100,000 live births.
+- Dengue Incidence per 100,000 population.
+- TB Incidence per 100,000 population.
+- Hepatitis Incidence per 100,000 population.
+- Disease Burden Index.
+- Healthcare Capacity Index.
+
+### 4. Exploratory Data Analysis
+
+Performed multiple types of analysis:
+
+- Distribution analysis.
+- Outlier detection.
+- Provincial and urban-rural comparisons.
+- Relationship analysis.
+- Correlation analysis.
+- Time-series analysis.
+- Geographical analysis.
+- Disease composition analysis.
+
+Visualizations include histograms, box plots, violin plots, scatter plots, heatmaps, line charts, area charts, bar charts, treemaps, and sunburst charts.
+
+### 5. Statistical Analysis
+
+Applied statistical techniques to investigate health indicators and relationships.
+
+- Descriptive statistics.
+- Z-score-based outlier detection.
+- Pearson correlation.
+- Covariance analysis.
+- Confidence intervals.
+- Welch's independent t-test.
+
+The analysis uses infant mortality rate as its primary outcome variable for several statistical comparisons.
+
+### 6. Business and Analytical Questions
+
+Developed 52 analytical questions covering different public health themes, including:
+
+- Disease burden and district rankings.
+- Healthcare spending and mortality.
+- Vaccination coverage.
+- Healthcare infrastructure.
+- Urban-rural inequalities.
+- Provincial comparisons.
+- Disease and mortality trends.
+
+### 7. KPI Analysis
+
+Developed a KPI snapshot covering:
+
+- Total district-month observations.
+- Total dengue cases.
+- Total TB cases.
+- Total hepatitis cases.
+- Total infant deaths.
+- Average infant mortality rate.
+- Average maternal mortality ratio.
+- Average vaccination coverage.
+- Average healthcare spending per capita.
+
+## Key Findings
+
+The notebook highlights several important patterns:
+
+1. **Geographical Inequality:** Disease and mortality burdens are concentrated in particular districts, especially areas with comparatively limited healthcare capacity.
+
+2. **Urban-Rural Differences:** Urban and rural areas show substantial differences in healthcare spending, infrastructure, and mortality outcomes. The notebook uses Welch's t-test to examine the statistical significance of the infant mortality gap.
+
+3. **Healthcare Infrastructure:** Vaccination coverage and healthcare capacity indicators show strong associations with health outcomes in the analyzed dataset.
+
+4. **Disease Seasonality:** Dengue cases display recurring seasonal increases, particularly between August and November.
+
+5. **Provincial Disease Patterns:** Dengue contributes substantially to the disease burden in Punjab and Sindh, while TB and hepatitis represent important parts of the disease mix in Balochistan and KPK.
+
+6. **Mortality Trends:** The analysis indicates a gradual improvement in national infant mortality indicators over the 2015–2024 period.
+
+These findings describe patterns in the synthetic dataset and should not be interpreted as verified public health conditions in Pakistan.
+
+## Repository Structure
+
+```text
+PakHealth-Atlas/
+│
+├── data/
+│   ├── pak_health_raw.csv
+│   └── pak_health_clean.csv
+│
+├── notebooks/
+│   └── pak_health_analysis.ipynb
+│
+├── README.md
+└── requirements.txt
 ```
-pak_health/
-├── README.md                    # this file
-├── EXECUTIVE_REPORT.md          # findings, risks, recommendations
-├── pak_health_analysis.ipynb    # full analysis notebook (67 cells, executed)
-├── dashboard.html               # standalone interactive KPI dashboard
-├── generate_data.py             # synthetic dataset generator (reproducible, seeded)
-├── pak_health_raw.csv           # raw generated dataset (with injected data-quality issues)
-└── pak_health_clean.csv         # cleaned dataset (output of notebook Step 2)
-```
 
-## Installation Guide
+The structure above is a suggested organization for the project. Adjust the paths and filenames to match your actual repository.
+
+## Installation and Usage
+
+### 1. Clone the Repository
 
 ```bash
-git clone <this-repo>
-cd pak_health
-pip install pandas numpy matplotlib seaborn scipy plotly jupyter
-
-# regenerate the dataset (optional — pak_health_raw.csv is already included)
-python generate_data.py
-
-# run the analysis
-jupyter notebook pak_health_analysis.ipynb
-
-# view the dashboard — just open in a browser, no server needed
-open dashboard.html
+git clone YOUR_REPOSITORY_URL
+cd PakHealth-Atlas
 ```
 
-## Technologies Used
+### 2. Create a Virtual Environment
 
-- **Python** — pandas, NumPy, SciPy (statistical tests), scikit-learn-style
-  feature engineering
-- **Visualization** — Matplotlib, Seaborn (11 chart families: distribution,
-  outlier detection, category comparison, relationship, correlation, time
-  series, geographic, composition), Plotly (treemap/sunburst)
-- **Dashboard** — vanilla HTML/CSS/JS + Chart.js, fully self-contained
-  (no build step, no server required)
-- **Notebook tooling** — nbformat/nbconvert for reproducible, pre-executed
-  delivery
+```bash
+python -m venv .venv
+```
 
-## Results
+Activate it on Windows:
 
-- 67-cell executed Jupyter notebook covering the full analyst workflow
-- 52 answered business questions grounded directly in the cleaned data
-- Statistical validation (t-tests, confidence intervals, correlation vs.
-  covariance) of the urban-rural mortality gap and the
-  spending/vaccination-outcome relationships
-- Interactive, filterable HTML dashboard (province/district/year/urban-rural
-  filters, sortable district table, 5 linked charts)
-- Executive report with findings, risks, recommendations, and future work
+```bash
+.venv\Scripts\activate
+```
 
-## Key Insight (headline)
+### 3. Install Dependencies
 
-> A small set of low-capacity rural districts carries a disproportionate
-> share of national disease burden once results are normalized per-capita —
-> the opposite ranking you'd get from raw case counts alone. See
-> `EXECUTIVE_REPORT.md` for the full write-up.
+```bash
+pip install numpy pandas matplotlib seaborn scipy plotly jupyter
+```
+
+### 4. Add the Dataset
+
+Place the original dataset in the project directory using the expected filename:
+
+```text
+pak_health_raw.csv
+```
+
+The notebook reads the dataset using:
+
+```python
+df = pd.read_csv('pak_health_raw.csv')
+```
+
+If the dataset is not included in GitHub, provide a download link in this README and instruct users to place it in the correct location.
+
+### 5. Run the Notebook
+
+```bash
+jupyter notebook
+```
+
+Open `pak_health_analysis.ipynb` and execute the notebook cells in order.
+
+## Limitations
+
+- The dataset is synthetic and does not represent official healthcare statistics.
+- District-level aggregation may hide inequalities within individual districts.
+- Correlation does not establish causation.
+- Additional factors such as geographical accessibility, security conditions, and administrative capacity are not fully modeled.
 
 ## Future Improvements
 
-- [ ] Extend to tehsil/union-council granularity
-- [ ] Add terrain/accessibility and security-access control variables
-- [ ] Build a causal (difference-in-differences) design around a real,
-      dated policy intervention
-- [ ] Add COVID-era (2020–2022) health-system-shock indicators for
-      cross-comparison with the author's separate COVID-19 analysis project
-- [ ] Deploy the dashboard as a live Streamlit/Dash app with data refresh
+- Integrate verified public healthcare datasets.
+- Extend analysis to tehsil and union-council levels.
+- Incorporate geographical and accessibility indicators.
+- Develop causal analysis around real healthcare interventions.
+- Build an interactive public health dashboard.
+- Explore predictive models for disease burden and healthcare outcomes.
+
+## Author
+
+**Muhammad Naveed Ahmad**
+
+Data Analyst | Data Scientist | Aspiring AI Engineer
+
+BS Mathematics with Data Science
 
 ---
-*Companion project to the author's COVID-19 Global Data Analysis project —
-same analytical rigor, different public-health domain.*
+
+This project demonstrates practical skills in data cleaning, feature engineering, exploratory data analysis, statistical testing, data visualization, and analytical problem-solving using Python.
